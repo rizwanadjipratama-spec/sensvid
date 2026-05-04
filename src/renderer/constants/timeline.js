@@ -1,0 +1,8 @@
+const TIMELINE = {
+  MIN_CLIP_WIDTH: 72,
+  SNAP_STEP: 10,
+  TRACK_LABEL_WIDTH: 120,
+  PIXELS_PER_SECOND: 16,
+};
+
+module.exports = { TIMELINE };

@@ -1,0 +1,142 @@
+{
+  "name": "sensvid",
+  "productName": "SensVid",
+  "version": "2.0.0",
+  "description": "SensVid — the AI-native video editor. VS Code for Hollywood-grade filmmaking. Free forever.",
+  "author": {
+    "name": "Saintce Agency",
+    "email": "hello@saintce.com"
+  },
+  "license": "MIT",
+  "homepage": "https://saintce.com/sensvid",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saintce/sensvid"
+  },
+  "main": "dist/main/main.js",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "clean": "rimraf dist dist-app",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "tsc -p tsconfig.renderer.json",
+    "build": "npm run clean && npm run build:main && npm run build:renderer",
+    "dev": "npm run build && electron .",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:linux": "npm run build && electron-builder --linux",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "electron": "^30.0.9",
+    "electron-builder": "^24.13.3",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.12",
+    "better-sqlite3": "^11.0.1",
+    "chokidar": "^3.6.0",
+    "keytar": "^7.9.0",
+    "tar": "^7.1.0",
+    "uuid": "^9.0.1",
+    "ws": "^8.17.0",
+    "yaml": "^2.4.2"
+  },
+  "build": {
+    "appId": "com.saintce.sensvid",
+    "productName": "SensVid",
+    "copyright": "Copyright © 2026 Saintce",
+    "directories": {
+      "output": "dist-app",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "index.html",
+      "style.css",
+      "renderer.js",
+      "assets/**/*",
+      "extensions/default/**/*",
+      "skills/default/**/*",
+      "build/icon.*",
+      "!node_modules/**/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+      "!**/node_modules/*.d.ts",
+      "!**/node_modules/.bin"
+    ],
+    "extraResources": [
+      {
+        "from": "bin/ffmpeg",
+        "to": "bin/ffmpeg",
+        "filter": ["**/*"]
+      }
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "**/node_modules/better-sqlite3/**/*",
+      "**/node_modules/keytar/**/*"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64", "arm64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.ico",
+      "publisherName": "Saintce"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SensVid",
+      "license": "LICENSE"
+    },
+    "mac": {
+      "target": [
+        { "target": "dmg", "arch": ["x64", "arm64"] },
+        { "target": "zip", "arch": ["x64", "arm64"] }
+      ],
+      "category": "public.app-category.video",
+      "icon": "build/icon.icns",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
+    },
+    "dmg": {
+      "contents": [
+        { "x": 110, "y": 150 },
+        { "x": 240, "y": 150, "type": "link", "path": "/Applications" }
+      ]
+    },
+    "linux": {
+      "target": [
+        { "target": "AppImage", "arch": ["x64", "arm64"] },
+        { "target": "deb", "arch": ["x64", "arm64"] },
+        { "target": "rpm", "arch": ["x64"] },
+        { "target": "tar.gz", "arch": ["x64", "arm64"] }
+      ],
+      "category": "AudioVideo",
+      "icon": "build/icon.png",
+      "maintainer": "Saintce Agency <hello@saintce.com>",
+      "desktop": {
+        "Name": "SensVid",
+        "Comment": "AI-native video editor",
+        "Categories": "AudioVideo;Video;AudioVideoEditing;"
+      },
+      "synopsis": "SensVid — AI-native video editor"
+    },
+    "appImage": {
+      "license": "LICENSE"
+    }
+  }
+}

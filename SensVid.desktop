@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=SensVid
+Comment=AI-native video editing workstation
+Exec=/home/adji/Documents/sensvid/dist-app/linux-unpacked/sensvid
+Icon=/home/adji/Documents/sensvid/build/icon.png
+Terminal=false
+Type=Application
+Categories=Video;AudioVideo;
+StartupNotify=true
+Name[en_US]=SensVid

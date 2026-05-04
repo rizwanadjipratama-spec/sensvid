@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-app/
+*.log
+.DS_Store
+.env
+.env.local
+/build/mac/
+/build/win/
+/build/linux/
+/coverage/
+.vscode/settings.json
+projects/
+!build/icon.png
+!build/icon.ico
+!build/icon.icns
+!build/entitlements.mac.plist
